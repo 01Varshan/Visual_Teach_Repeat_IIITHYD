@@ -1,16 +1,28 @@
-import cv2
-import os
 import pickle
+
 
 class RouteDatabase:
 
     def __init__(self):
         self.keyframes = []
 
-    def add_keyframe(self, frame_id, descriptors):
+    def add_keyframe(
+        self,
+        frame_id,
+        keypoints,
+        descriptors,
+        x,
+        y,
+        z,
+    ):
+
         self.keyframes.append({
             "frame_id": frame_id,
-            "descriptors": descriptors
+            "keypoints": keypoints,
+            "descriptors": descriptors,
+            "x": x,
+            "y": y,
+            "z": z,
         })
 
     def save(self, filename):
