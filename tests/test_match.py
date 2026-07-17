@@ -1,10 +1,13 @@
 import cv2
 
-from localize import find_best_match
+from localization.localize import find_best_match
 
-image = cv2.imread("../data/test.jpg")
+image = cv2.imread("data/test.jpg")
 
-frame, score = find_best_match(image)
+if image is None:
+    print("Failed to load image")
+    exit()
 
-print("Matched Route Frame:", frame)
-print("Score:", score)
+result = find_best_match(image)
+
+print(result)

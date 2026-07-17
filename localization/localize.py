@@ -1,5 +1,4 @@
 import cv2
-import numpy as np
 
 from mapping.route_database import RouteDatabase
 from localization.orb_matcher import orb, match
@@ -13,7 +12,6 @@ db.load(DB_FILE)
 
 def find_best_match(image):
 
-    # Extract ORB features from current frame
     kp, des = orb.detectAndCompute(image, None)
 
     if des is None:
@@ -24,12 +22,10 @@ def find_best_match(image):
     best_good_matches = None
     best_mask = None
 
-    # Search every stored keyframe
     for frame in db.keyframes:
 
         good_matches = match(des, frame["descriptors"])
 
-        # Need enough correspondences before RANSAC
         if len(good_matches) < 10:
             continue
 
@@ -40,7 +36,6 @@ def find_best_match(image):
         )
 
         if inliers > best_inliers:
-
             best_inliers = inliers
             best_match = frame
             best_good_matches = good_matches
@@ -49,19 +44,20 @@ def find_best_match(image):
     if best_match is None:
         return None
 
+    train_keypoints = [
+        cv2.KeyPoint(float(pt[0]), float(pt[1]), 20)
+        for pt in best_match["keypoints"]
+    ]
+
     return {
         "frame_id": best_match["frame_id"],
         "x": best_match["x"],
         "y": best_match["y"],
         "z": best_match["z"],
-
-        # Statistics
         "inliers": best_inliers,
         "good_matches": len(best_good_matches),
-
-        # Needed for visualization
         "query_keypoints": kp,
-        "train_keypoints": best_match["keypoints"],
+        "train_keypoints": train_keypoints,
         "matches": best_good_matches,
         "mask": best_mask,
     }

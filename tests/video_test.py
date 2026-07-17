@@ -1,5 +1,6 @@
 import cv2
 import os
+import numpy as np
 
 from localization.localize import find_best_match
 
@@ -31,6 +32,7 @@ while cap.isOpened():
 
         best_frame = result["frame_id"]
         inliers = result["inliers"]
+        good_matches = result["good_matches"]
         x = result["x"]
         y = result["y"]
         z = result["z"]
@@ -51,37 +53,54 @@ while cap.isOpened():
 
         if keyframe is not None:
 
-            frame_small = cv2.resize(frame, (640, 360))
-            keyframe_small = cv2.resize(keyframe, (640, 360))
+            mask = result["mask"]
 
-            combined = cv2.hconcat([frame_small, keyframe_small])
+            if mask is not None:
+                mask = np.array(mask).ravel().astype(int).tolist()
+
+            draw_params = dict(
+                matchColor=(0, 255, 0),
+                singlePointColor=(255, 0, 0),
+                matchesMask=mask,
+                flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS,
+            )
+
+            match_img = cv2.drawMatches(
+                frame,
+                result["query_keypoints"],
+                keyframe,
+                result["train_keypoints"],
+                result["matches"],
+                None,
+                **draw_params
+            )
 
             cv2.putText(
-                combined,
-                f"Frame: {best_frame}",
+                match_img,
+                f"Route Frame : {best_frame}",
                 (20, 35),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
+                1,
                 (0, 255, 0),
                 2,
             )
 
             cv2.putText(
-                combined,
-                f"Inliers: {inliers}",
-                (20, 70),
+                match_img,
+                f"Inliers : {inliers}",
+                (20, 75),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
+                1,
                 (0, 255, 0),
                 2,
             )
 
             cv2.putText(
-                combined,
-                f"X:{x:.1f}  Y:{y:.1f}  Z:{z:.1f}",
-                (20, 105),
+                match_img,
+                f"Good Matches : {good_matches}",
+                (20, 115),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
+                1,
                 (0, 255, 0),
                 2,
             )
@@ -91,7 +110,7 @@ while cap.isOpened():
                 f"match_{frame_no:05d}.jpg"
             )
 
-            cv2.imwrite(output_path, combined)
+            cv2.imwrite(output_path, match_img)
 
     frame_no += 1
 

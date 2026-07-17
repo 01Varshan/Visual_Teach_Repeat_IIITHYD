@@ -1,7 +1,29 @@
-venv/
+# Python
 __pycache__/
-*.pyc
-*.pkl
-data/
-results/
+*.py[cod]
+*.pyo
+
+# Virtual environments
 .venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated files
+route_database/*.pkl
+
+# Logs
+*.log
+
+# Build
+build/
+dist/
+
+# Temporary
+tmp/

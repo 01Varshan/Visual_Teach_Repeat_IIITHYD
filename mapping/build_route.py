@@ -1,7 +1,7 @@
 import cv2
 import os
 
-from route_database import RouteDatabase
+from mapping.route_database import RouteDatabase
 
 KEYFRAME_DIR = "data/keyframes"
 DB_FILE = "route_database/route.pkl"
