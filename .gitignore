@@ -15,8 +15,8 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Generated files
-route_database/*.pkl
+# Generated temporary files
+# Keep route_database/route.pkl versioned for reproducibility
 
 # Logs
 *.log
