@@ -3,11 +3,15 @@ import cv2
 from mapping.route_database import RouteDatabase
 from localization.orb_matcher import orb, match
 from localization.verification import verify
+from localization.retrieval import retrieve
 
 DB_FILE = "route_database/route.pkl"
 
 db = RouteDatabase()
 db.load(DB_FILE)
+
+# Build a lookup dictionary for robust candidate retrieval
+frame_lookup = {f["frame_id"]: f for f in db.keyframes}
 
 
 def find_best_match(image):
@@ -17,12 +21,20 @@ def find_best_match(image):
     if des is None:
         return None
 
+    candidate_frame_ids = retrieve(image, k=5)
+    
+    if not candidate_frame_ids:
+        return None
+
     best_match = None
     best_inliers = 0
     best_good_matches = None
     best_mask = None
 
-    for frame in db.keyframes:
+    for frame_id in candidate_frame_ids:
+        frame = frame_lookup.get(frame_id)
+        if frame is None:
+            continue
 
         good_matches = match(des, frame["descriptors"])
 
