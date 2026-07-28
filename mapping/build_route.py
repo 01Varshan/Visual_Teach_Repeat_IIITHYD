@@ -9,6 +9,7 @@ DB_FILE = "route_database/route.pkl"
 
 orb = cv2.ORB_create(2000)
 
+feature_extractor = FeatureExtractor()
 db = RouteDatabase()
 
 images = sorted(os.listdir(KEYFRAME_DIR))
@@ -30,11 +31,12 @@ for idx, image_name in enumerate(images):
     # Store only the (x, y) coordinates of every keypoint
     kp_points = [k.pt for k in kp]
 
-    # Extract global descriptor (e.g., using SIFT or ORB)
-    global_descriptor = None  # Replace with actual global descriptor extraction logic
+    # Extract global descriptor using CosPlace
+    global_descriptor = feature_extractor.extract(image)
 
     db.add_keyframe(
         frame_id=idx,
+        global_descriptor=global_descriptor,
         keypoints=kp_points,
         descriptors=des,
         x=float(idx),     # Placeholder X (later from Isaac Sim)

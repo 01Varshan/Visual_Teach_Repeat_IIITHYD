@@ -13,12 +13,7 @@ class RouteDatabase:
             "keypoints": keypoints,
             "descriptors": descriptors,
             "x": x,
-    "y": y,
-    "z": z,
-})
-
-    def save(self, filename):
-        with open(filename, "wb") as f:
+            "y": y,
             "z": z,
         })
 
