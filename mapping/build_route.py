@@ -1,3 +1,4 @@
+from models.feature_extractor import FeatureExtractor
 import cv2
 import os
 
@@ -28,6 +29,9 @@ for idx, image_name in enumerate(images):
 
     # Store only the (x, y) coordinates of every keypoint
     kp_points = [k.pt for k in kp]
+
+    # Extract global descriptor (e.g., using SIFT or ORB)
+    global_descriptor = None  # Replace with actual global descriptor extraction logic
 
     db.add_keyframe(
         frame_id=idx,

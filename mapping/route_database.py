@@ -6,22 +6,19 @@ class RouteDatabase:
     def __init__(self):
         self.keyframes = []
 
-    def add_keyframe(
-        self,
-        frame_id,
-        keypoints,
-        descriptors,
-        x,
-        y,
-        z,
-    ):
-
+    def add_keyframe(self, frame_id, global_descriptor, keypoints, descriptors, x, y, z):
         self.keyframes.append({
             "frame_id": frame_id,
+            "global_descriptor": global_descriptor,
             "keypoints": keypoints,
             "descriptors": descriptors,
             "x": x,
-            "y": y,
+    "y": y,
+    "z": z,
+})
+
+    def save(self, filename):
+        with open(filename, "wb") as f:
             "z": z,
         })
 
